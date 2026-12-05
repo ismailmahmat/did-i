@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did I? — Tap to Remember</title>
+<meta name="description" content="Did I lock the door? Did I take my meds? Tap once when you do it, and the answer is always in your pocket.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --green:#16A34A; --ink:#14161A; --muted:#4B5563; --bg:#F4F5F7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  header { background:var(--green); color:#fff; text-align:center; padding:64px 20px 72px; }
+  header img { width:112px; height:112px; border-radius:26px; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+  h1 { font-size:clamp(36px,7vw,60px); line-height:1.05; margin:24px 0 12px; letter-spacing:-1.5px; }
+  header p { font-size:20px; margin:0 auto; max-width:560px; color:#DCFCE7; }
+  .btn { display:inline-block; margin-top:28px; background:#14161A; color:#fff; text-decoration:none; font-weight:700; padding:14px 26px; border-radius:999px; }
+  main { max-width:880px; margin:0 auto; padding:56px 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--bg); border-radius:20px; padding:24px; }
+  .card h2 { font-size:20px; margin:0 0 6px; }
+  .card p { margin:0; color:var(--muted); }
+  footer { text-align:center; padding:32px 20px 48px; color:var(--muted); font-size:15px; }
+  footer a { color:#15803D; margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="Did I? app icon">
+  <h1>Did I lock the door?<br>Now you know.</h1>
+  <p>Tap once when you lock the door, take your pills or feed the dog. Later, when the doubt hits, the answer is right there.</p>
+  <a class="btn" href="#">Coming soon to the App Store</a>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><h2>One tap</h2><p>Big, simple buttons anyone can use. Tap when you do it and the time is saved.</p></div>
+    <div class="card"><h2>Home screen widget</h2><p>Tap right from your home screen without opening the app.</p></div>
+    <div class="card"><h2>Family sharing</h2><p>Everyone at home sees who fed the dog and when. Invite with a 6-letter code.</p></div>
+    <div class="card"><h2>Private</h2><p>No ads, no tracking. Your buttons stay on your phone unless you share them.</p></div>
+  </div>
+</main>
+<footer>
+  <a href="support">Support</a>
+  <a href="privacy">Privacy Policy</a>
+</footer>
+</body>
+</html>
