@@ -49,7 +49,7 @@ Pro is $2.99 a month or $14.99 once for life.
 
 Monthly Pro is charged to your Apple ID and renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it in your Apple ID settings.
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: [YOUR PRIVACY PAGE LINK]
+Privacy Policy: https://ismailmahmat.github.io/did-i/privacy
 
 ## What's new (version 1.0)
 First release! One-tap memory, home screen widget and family sharing.

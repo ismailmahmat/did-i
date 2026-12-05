@@ -74,7 +74,7 @@ eas submit --platform android
 ```
 Store text, keywords, privacy answers and the screenshot plan are in `store/STORE_LISTING.md`.
 Host `store/PRIVACY.md` somewhere public (GitHub Pages is free) and put its link in both stores.
-Fill in YOUR NAME and YOUR-EMAIL in PRIVACY.md first, and put the privacy page's link in
+The privacy page is live at https://ismailmahmat.github.io/did-i/privacy (from docs/). It is already linked in
 `components/Paywall.js` (`PRIVACY_URL`) — Apple checks that the Pro screen links to it.
 In App Store Connect, attach both Pro products to the app version before you submit it for review.
 

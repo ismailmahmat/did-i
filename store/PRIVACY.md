@@ -2,7 +2,7 @@
 
 _Last updated: December 5, 2026_
 
-Did I? ("the app") is made by YOUR NAME. This policy explains what the app stores and why.
+Did I? ("the app") is made by an independent developer (contact details below). This policy explains what the app stores and why.
 
 ## If you don't use family sharing
 Everything stays on your phone: your buttons and the times you tapped them. Nothing is sent to us or anyone else.
@@ -31,4 +31,4 @@ The app is not designed to collect information from children, and family names s
 If this policy changes, we will update this page and the date above.
 
 ## Contact
-YOUR-EMAIL@example.com
+mahamat.ism@gmail.com
