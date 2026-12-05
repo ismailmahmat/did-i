@@ -1,5 +1,5 @@
 -- Did I? — family sharing database
--- Run this ONCE in Supabase: Dashboard → SQL Editor → New query → paste → Run.
+-- Already applied to the "did-i" Supabase project (Dec 5, 2026). Only run it again for a NEW project.
 
 create extension if not exists pgcrypto;
 
@@ -137,8 +137,10 @@ begin
 end;
 $$;
 
-revoke all on function public.create_household(text, text, jsonb) from anon;
-revoke all on function public.join_household(text, text) from anon;
+revoke all on function public.create_household(text, text, jsonb) from public, anon;
+revoke all on function public.join_household(text, text) from public, anon;
+revoke all on function public.is_member(uuid) from public, anon;
+grant execute on function public.is_member(uuid) to authenticated;
 grant execute on function public.create_household(text, text, jsonb) to authenticated;
 grant execute on function public.join_household(text, text) to authenticated;
 
