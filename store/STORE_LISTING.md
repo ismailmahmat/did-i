@@ -31,6 +31,9 @@ That's it. No setup, no account, no learning curve.
 HOME SCREEN WIDGET
 Tap your buttons right from the home screen without opening the app.
 
+REMINDERS IF YOU FORGET
+Pick a time, like 9 PM. If you haven't tapped 💊 by then, Did I? gives you a gentle nudge. If you already did it, it stays quiet.
+
 FAMILY SHARING
 Share your buttons with everyone at home. When your partner feeds the dog, you see "✅ 6:02 PM · Sam" on your phone. No more feeding the dog twice, or not at all. Invite people with a 6-letter code.
 
@@ -44,7 +47,7 @@ Your buttons stay on your phone unless you turn on family sharing. No ads. No tr
 
 FREE AND PRO
 Did I? is free with 3 buttons and the home screen widget.
-Did I? Pro unlocks unlimited buttons and creating a family. Anyone you invite joins for free.
+Did I? Pro unlocks unlimited buttons, reminders and creating a family. Anyone you invite joins for free.
 Pro is $2.99 a month or $14.99 once for life.
 
 Monthly Pro is charged to your Apple ID and renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it in your Apple ID settings.
@@ -83,10 +86,10 @@ Data collected (only when family sharing is used):
 
 | Product ID | Type | Price | Display name | Description |
 |---|---|---|---|---|
-| didi_pro_monthly | Auto-renewable subscription (1 month) | $2.99 | Did I? Pro (Monthly) | Unlimited buttons and family sharing |
-| didi_pro_lifetime | Non-consumable | $14.99 | Did I? Pro (Lifetime) | Unlimited buttons and family sharing, forever |
+| didi_pro_monthly | Auto-renewable subscription (1 month) | $2.99 | Did I? Pro (Monthly) | Unlimited buttons, reminders and family sharing |
+| didi_pro_lifetime | Non-consumable | $14.99 | Did I? Pro (Lifetime) | Unlimited buttons, reminders and family sharing, forever |
 
-Review notes for Apple: "Pro unlocks unlimited buttons (free is 3) and creating a family group. Tap 'Unlock Did I? Pro' at the bottom of the main screen."
+Review notes for Apple: "Pro unlocks unlimited buttons (free is 3), daily reminders (hold a button) and creating a family group. Tap 'Unlock Did I? Pro' at the bottom of the main screen."
 
 Google Play "Data safety": same three items, "Collected", purpose "App functionality", not shared with third parties, data encrypted in transit, users can request deletion (they can leave the family; see PRIVACY.md).
 

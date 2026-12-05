@@ -11,6 +11,7 @@ const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stde
 const REASONS = {
   buttons: `Free includes ${FREE_BUTTON_LIMIT} buttons. Go Pro for as many as you like.`,
   family: 'Family sharing is part of Pro. Anyone you invite can join for free.',
+  reminders: 'Get a nudge at the time you choose, only on days you forget.',
   upgrade: 'Get everything Did I? can do.',
 };
 
@@ -77,6 +78,7 @@ export default function Paywall({ visible, reason, onClose }) {
 
             <View style={styles.perks}>
               <Text style={styles.perk}>✓  Unlimited buttons</Text>
+              <Text style={styles.perk}>✓  Reminders if you forget</Text>
               <Text style={styles.perk}>✓  Family sharing: see who did what</Text>
               <Text style={styles.perk}>✓  Invite as many people as you want</Text>
               <Text style={styles.perk}>✓  Support a small independent app</Text>

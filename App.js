@@ -10,9 +10,11 @@ import { readWidgetTaps, pushToWidget, onWidgetTap } from './lib/widget';
 import FamilySheet from './components/FamilySheet';
 import Paywall from './components/Paywall';
 import { usePro, FREE_BUTTON_LIMIT } from './lib/pro';
+import { REMINDER_TIMES, reminderLabel, ensurePermission, syncReminders, remindersReady } from './lib/reminders';
 
 const STORAGE_KEY = 'didi:v1';      // your own buttons on this phone
 const FAMILY_KEY = 'didi:family';   // which family this phone is in
+const REMINDERS_KEY = 'didi:reminders'; // reminder times, per phone
 const MAX_LOGS = 50;
 
 const DEFAULT_ITEMS = [
@@ -116,8 +118,10 @@ export default function App() {
   const [newLabel, setNewLabel] = useState('');
   const [newEmoji, setNewEmoji] = useState('⭐');
   const [familyOpen, setFamilyOpen] = useState(false);
-  const [paywall, setPaywall] = useState(null); // null | 'buttons' | 'family' | 'upgrade'
+  const [paywall, setPaywall] = useState(null); // null | 'buttons' | 'family' | 'reminders' | 'upgrade'
   const isPro = usePro();
+  const [reminders, setReminders] = useState({}); // { itemId: "21:00" }
+  const [remindersLoaded, setRemindersLoaded] = useState(false);
 
   // refs so async code always sees the latest values
   const familyRef = useRef(family);
@@ -274,6 +278,43 @@ export default function App() {
     }
     pushToWidget(items, logs);
   }, [items, logs, loaded, family]);
+
+  // ----- reminders: load, save, and keep the notification schedule up to date -----
+  useEffect(() => {
+    AsyncStorage.getItem(REMINDERS_KEY)
+      .then((raw) => raw && setReminders(JSON.parse(raw)))
+      .catch(() => {})
+      .finally(() => setRemindersLoaded(true));
+  }, []);
+
+  useEffect(() => {
+    if (!loaded || !remindersLoaded) return undefined;
+    AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders)).catch(() => {});
+    const t = setTimeout(() => syncReminders(items, logs, isPro ? reminders : {}), 800);
+    return () => clearTimeout(t);
+  }, [items, logs, reminders, loaded, remindersLoaded, isPro]);
+
+  const chooseReminder = async (itemId, value) => {
+    if (value && !isPro) {
+      setDetail(null);
+      setTimeout(() => setPaywall('reminders'), 400);
+      return;
+    }
+    if (value) {
+      const ok = await ensurePermission();
+      if (!ok) {
+        showToast('Turn on notifications for Did I? in your phone Settings.');
+        return;
+      }
+    }
+    setReminders((prev) => {
+      const next = { ...prev };
+      if (value) next[itemId] = value;
+      else delete next[itemId];
+      return next;
+    });
+    buzz(Haptics.ImpactFeedbackStyle.Light);
+  };
 
   // refresh "x min ago"
   useEffect(() => {
@@ -488,6 +529,34 @@ export default function App() {
                     </Text>
                   ))}
                 </ScrollView>
+                {remindersReady && (
+                  <View style={styles.reminderBox}>
+                    <Text style={styles.reminderTitle}>
+                      Remind me if I forget{!isPro ? '  ' : ''}{!isPro && <Text style={styles.proTagInline}> PRO </Text>}
+                    </Text>
+                    <View style={styles.chips}>
+                      {REMINDER_TIMES.map((t) => {
+                        const on = (reminders[detail.id] || null) === t.value;
+                        return (
+                          <TouchableOpacity
+                            key={t.label}
+                            style={[styles.chip, on && styles.chipOn]}
+                            onPress={() => chooseReminder(detail.id, t.value)}
+                            accessibilityRole="radio"
+                            accessibilityState={{ selected: on }}
+                          >
+                            <Text style={[styles.chipText, on && styles.chipTextOn]}>{t.label}</Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                    {!!reminders[detail.id] && (
+                      <Text style={styles.reminderNote}>
+                        Every day at {reminderLabel(reminders[detail.id])}, only if it's not tapped yet.
+                      </Text>
+                    )}
+                  </View>
+                )}
                 <TouchableOpacity style={styles.deleteBtn} onPress={() => deleteItem(detail.id)}>
                   <Text style={styles.deleteText}>Delete this button{family ? ' for everyone' : ''}</Text>
                 </TouchableOpacity>
@@ -596,6 +665,15 @@ const styles = StyleSheet.create({
   addText: { fontSize: 16, color: '#6B7280', fontWeight: '600' },
   hint: { textAlign: 'center', color: '#9CA3AF', marginTop: 20 },
   proTag: { marginTop: 6, backgroundColor: '#14161A', color: '#4ADE80', fontWeight: '900', fontSize: 11, letterSpacing: 1, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, overflow: 'hidden' },
+  reminderBox: { marginTop: 16, padding: 14, borderRadius: 16, backgroundColor: '#F4F5F7' },
+  reminderTitle: { fontSize: 15, fontWeight: '700', color: '#14161A', marginBottom: 10 },
+  proTagInline: { color: '#15803D', fontWeight: '900', fontSize: 12 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: { minHeight: 44, paddingHorizontal: 14, borderRadius: 999, backgroundColor: '#FFFFFF', borderWidth: 1.5, borderColor: '#E2E5EA', justifyContent: 'center' },
+  chipOn: { backgroundColor: '#22C55E', borderColor: '#22C55E' },
+  chipText: { fontSize: 15, fontWeight: '600', color: '#374151' },
+  chipTextOn: { color: '#FFFFFF' },
+  reminderNote: { fontSize: 13, color: '#4B5563', marginTop: 10 },
   goPro: { alignSelf: 'center', marginTop: 16, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 999, backgroundColor: '#14161A' },
   goProText: { color: '#4ADE80', fontWeight: '800', fontSize: 15 },
   toast: {

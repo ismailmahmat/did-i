@@ -11,7 +11,7 @@ Copy every file from this folder into it (replace App.js and app.json).
 
 ## 2. Install packages
 ```
-npx expo install @react-native-async-storage/async-storage expo-haptics expo-widgets @expo/ui expo-dev-client expo-splash-screen @supabase/supabase-js react-native-url-polyfill react-native-purchases
+npx expo install @react-native-async-storage/async-storage expo-haptics expo-widgets @expo/ui expo-dev-client expo-splash-screen @supabase/supabase-js react-native-url-polyfill react-native-purchases expo-notifications
 ```
 
 ## 3. Set up Supabase (free) — for family sharing
@@ -25,7 +25,7 @@ Without step 3 the app still works, but family sharing will show an error.
 Without a `.env` the app works on its own; the 👨‍👩‍👧 button says sharing isn't connected.
 
 ## 3b. Set up Pro (in-app purchases)
-Free = 3 buttons. **Pro** = unlimited buttons + creating a family (joining a family is always free).
+Free = 3 buttons. **Pro** = unlimited buttons + daily reminders + creating a family (joining a family is always free).
 Prices: **$2.99/month** or **$14.99 lifetime**.
 
 **App Store Connect** (appstoreconnect.apple.com)
