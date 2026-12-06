@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, Modal, TextInput,
-  ScrollView, Animated, StatusBar, Platform, AppState,
+  ScrollView, Animated, StatusBar, Platform, AppState, KeyboardAvoidingView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
@@ -571,8 +571,13 @@ export default function App() {
 
       {/* add button */}
       <Modal visible={adding} transparent animationType="slide" onRequestClose={() => setAdding(false)}>
-        <View style={styles.backdrop}>
-          <View style={styles.sheet}>
+        <KeyboardAvoidingView style={styles.backdrop} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+          <ScrollView
+            style={styles.sheetScroll}
+            contentContainerStyle={styles.sheet}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+          >
             <Text style={styles.sheetTitle}>New button</Text>
             <View style={styles.emojiGrid}>
               {EMOJIS.map((e) => (
@@ -587,7 +592,7 @@ export default function App() {
               value={newLabel}
               onChangeText={setNewLabel}
               maxLength={30}
-              autoFocus
+              returnKeyType="done"
               onSubmitEditing={addItem}
             />
             <TouchableOpacity style={[styles.saveBtn, !newLabel.trim() && { opacity: 0.4 }]} onPress={addItem}>
@@ -596,8 +601,8 @@ export default function App() {
             <TouchableOpacity style={styles.closeBtn} onPress={() => setAdding(false)}>
               <Text style={styles.closeText}>Cancel</Text>
             </TouchableOpacity>
-          </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
 
       <FamilySheet
@@ -684,6 +689,7 @@ const styles = StyleSheet.create({
   toastUndo: { color: '#4ADE80', fontWeight: '800', fontSize: 16 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: '#FFF', borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 22, paddingBottom: 40 },
+  sheetScroll: { flexGrow: 0, maxHeight: '90%' },
   sheetTitle: { fontSize: 22, fontWeight: '800', marginBottom: 14, color: '#14161A' },
   empty: { color: '#9CA3AF', fontSize: 16 },
   historyRow: { fontSize: 16, paddingVertical: 6, color: '#374151' },
