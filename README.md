@@ -2,17 +2,16 @@
 
 One tap to remember you did it. Home screen widget (iPhone + Android) and family sharing.
 
-## 1. Make the project
+## 1. Get the project
 ```
-npx create-expo-app@latest did-i --template blank
+git clone https://github.com/ismailmahmat/did-i.git
 cd did-i
+npm install
 ```
-Copy every file from this folder into it (replace App.js and app.json).
+Then put your `.env` file (with your keys) in this folder. It is not on GitHub on purpose.
 
-## 2. Install packages
-```
-npx expo install @react-native-async-storage/async-storage expo-haptics expo-widgets @expo/ui expo-dev-client expo-splash-screen @supabase/supabase-js react-native-url-polyfill react-native-purchases expo-notifications
-```
+## 2. Packages
+Already included in `package.json` (Expo SDK 58). Nothing else to install.
 
 ## 3. Set up Supabase (free) — for family sharing
 1. Go to supabase.com → New project.
